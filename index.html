@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Privacy-first Instagram unfollow checker that runs locally in your browser.">
+  <meta name="theme-color" content="#f4e8d9">
+  <title>Instagram Unfollowers Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="bg-orb bg-orb-left" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-right" aria-hidden="true"></div>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Instagram helper</p>
+        <h1 id="hero-title">Find the accounts that don't follow you back.</h1>
+        <p class="intro">
+          Upload your Instagram <strong>followers</strong> and <strong>following</strong> JSON files.
+          Everything runs in your browser, so your export stays private.
+        </p>
+
+        <div class="hero-pills" aria-label="Features">
+          <span>Privacy-first</span>
+          <span>Mobile friendly</span>
+          <span>Netlify ready</span>
+        </div>
+      </div>
+
+      <aside class="hero-note panel" aria-label="How it works">
+        <p class="note-label">How it works</p>
+        <ol class="note-list">
+          <li>Export your Instagram data.</li>
+          <li>Upload the followers and following JSON files.</li>
+          <li>Review and copy the accounts that do not follow back.</li>
+        </ol>
+      </aside>
+    </section>
+
+    <section class="panel uploads">
+      <div class="upload-card">
+        <label for="followersFile">Followers JSON</label>
+        <input id="followersFile" type="file" accept=".json,application/json">
+        <p class="hint">Usually named something like <code>followers_1.json</code>.</p>
+      </div>
+
+      <div class="upload-card">
+        <label for="followingFile">Following JSON</label>
+        <input id="followingFile" type="file" accept=".json,application/json">
+        <p class="hint">Usually named something like <code>following.json</code>.</p>
+      </div>
+
+      <div class="actions">
+        <button id="analyzeButton" type="button">Analyze</button>
+        <button id="resetButton" type="button" class="secondary">Reset</button>
+      </div>
+    </section>
+
+    <section class="panel status-panel">
+      <p id="statusMessage" class="status">
+        Upload both files to compare your followers and following lists.
+      </p>
+    </section>
+
+    <section id="resultsSection" class="panel results hidden" aria-live="polite">
+      <div class="results-header">
+        <div>
+          <p class="eyebrow">Results</p>
+          <h2>Accounts not following you back</h2>
+        </div>
+        <div class="summary-grid">
+          <article>
+            <span id="followingCount">0</span>
+            <p>Following</p>
+          </article>
+          <article>
+            <span id="followersCount">0</span>
+            <p>Followers</p>
+          </article>
+          <article>
+            <span id="notFollowingBackCount">0</span>
+            <p>Not following back</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="tools">
+        <button id="copyButton" type="button" class="secondary" disabled>Copy usernames</button>
+      </div>
+
+      <ul id="resultsList" class="results-list"></ul>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
